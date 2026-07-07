@@ -1,0 +1,11 @@
+flask
+blinker
+werkzeug
+click
+itsdangerous
+jinja2
+markupsafe
+python-pptx
+lxml
+Pillow
+typing-extensions

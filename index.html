@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PitchGen — One Prompt to a Polished Deck</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="nav-logo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+      </div>
+      <span class="nav-name">PitchGen</span>
+    </div>
+    <div class="nav-badge">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">⚡ Instant Deck Generation</div>
+    <h1 class="hero-title">One Prompt.<br>A Polished 10-Slide Deck.</h1>
+    <p class="hero-sub">Describe your idea, startup, research, or business topic — PitchGen structures it into a compelling, presentation-ready deck with speaker notes in seconds.</p>
+
+    <div class="use-cases">
+      <span class="uc-pill">🚀 Startup Pitches</span>
+      <span class="uc-pill">📊 Business Reviews</span>
+      <span class="uc-pill">🎓 Academic Research</span>
+      <span class="uc-pill">🎯 General Presentations</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+  <!-- Input card -->
+  <div class="card input-card">
+    <div class="card-head">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Describe your idea or topic
+    </div>
+    <textarea id="prompt" rows="4"
+      placeholder="e.g. An AI platform that helps startup founders create investor pitch decks instantly using smart templates — no design skills needed..."></textarea>
+
+    <div class="input-footer">
+      <div class="tone-row">
+        <span class="tone-lbl">Tone:</span>
+        <div class="tone-btns" id="toneBtns">
+          <button class="tone-btn active" data-tone="visionary">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Visionary
+          </button>
+          <button class="tone-btn" data-tone="analytical">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Analytical
+          </button>
+          <button class="tone-btn" data-tone="bold">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 8 12 12 14 14"/></svg>
+            Bold
+          </button>
+        </div>
+      </div>
+      <button class="gen-btn" id="genBtn" onclick="generate()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Generate My Deck
+      </button>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div class="err-box" id="errBox"></div>
+
+  <!-- Progress -->
+  <div class="progress-card" id="progressCard">
+    <div class="progress-steps" id="progressSteps">
+      <div class="ps active" id="ps1">
+        <div class="ps-dot"></div>
+        <span>Analysing your prompt</span>
+      </div>
+      <div class="ps" id="ps2">
+        <div class="ps-dot"></div>
+        <span>Detecting context &amp; audience</span>
+      </div>
+      <div class="ps" id="ps3">
+        <div class="ps-dot"></div>
+        <span>Structuring the narrative</span>
+      </div>
+      <div class="ps" id="ps4">
+        <div class="ps-dot"></div>
+        <span>Writing slide content</span>
+      </div>
+      <div class="ps" id="ps5">
+        <div class="ps-dot"></div>
+        <span>Adding speaker notes</span>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+
+  <!-- Output -->
+  <div class="output" id="output">
+
+    <!-- Deck meta row -->
+    <div class="deck-meta" id="deckMeta"></div>
+
+    <!-- Feature pills -->
+    <div class="feature-pills">
+      <span class="fp">⚡ Instant generation</span>
+      <span class="fp">🎤 Speaker notes included</span>
+      <span class="fp">🎨 Presentation-ready structure</span>
+      <span class="fp">🔄 Customisable output</span>
+    </div>
+
+    <!-- Slide cards -->
+    <div id="deckContainer"></div>
+
+    <!-- Action row -->
+    <div class="action-row">
+      <button class="btn-primary" id="exportBtn" onclick="exportDeck()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download PowerPoint (.pptx)
+      </button>
+      <button class="btn-secondary" onclick="resetApp()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Generate Another
+      </button>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <p>PitchGen · Built with Python &amp; Flask · No API key required · Works offline</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
